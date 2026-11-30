@@ -20,6 +20,7 @@ Model-written code doesn't run on the same account as my agents' keys.
 - A separate standard user account with its own Node and its own clone of the SDK. It can't read the operator's home folder, keys or synced folders.
 - **Two doors, each going one way:** an inbox folder (the operator writes, the walled account reads) and an outbox folder (the walled account writes, the operator reads).
 - `qlab-recorder.mjs` is a service that runs **as the walled account**. It takes "record this agent" requests from the inbox, checks kwigbo's Five Corners seal, runs his sealed recorder and judge, and writes the verdict to the outbox.
+- This repo ships no service file for it. To run it on a schedule as the walled account, write your own LaunchDaemon plist from Apple's documentation (`man launchd.plist`): set `UserName` to that account (launchd honours it only for a LaunchDaemon) and `StartInterval` to how often it should check the inbox.
 
 ### Lessons from building it
 - Locking your home folder can break tools that lean on shared paths. Give the walled user its own tools; don't punch holes in the wall.
